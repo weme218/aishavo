@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عائشة | صوت سعودي أصيل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fdfbf7;
+            --glass: rgba(255, 255, 255, 0.75);
+            --border: rgba(255, 255, 255, 0.9);
+            --primary-text: #2d2d2d;
+            --primary-red: #d90429;
+            --red-glow: rgba(217, 4, 41, 0.25);
+            --secondary: #6b6b6b;
+            --cursor-size: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: var(--primary-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- الماوس --- */
+        .cursor {
+            width: var(--cursor-size);
+            height: var(--cursor-size);
+            border: 1.5px solid var(--primary-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+        
+        .cursor.grow {
+            transform: scale(3);
+            background: rgba(217, 4, 41, 0.05);
+            border-color: transparent;
+        }
+
+        /* --- خلفية --- */
+        .bg-blob {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 25%, rgba(217, 4, 41, 0.04) 0%, transparent 60%),
+                radial-gradient(circle at 85% 75%, rgba(255, 195, 0, 0.04) 0%, transparent 60%);
+            filter: blur(80px);
+        }
+
+        /* --- الناف بار --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-text);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo-dot {
+            width: 8px; height: 8px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;   
+            right: -12px; 
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px var(--red-glow);
+        }
+
+        .cta-btn-professional {
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 12px 30px;
+            background-color: var(--primary-red);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--red-glow);
+        }
+
+        .cta-btn-professional:hover {
+            transform: translateY(-3px);
+            background-color: #b90321;
+            box-shadow: 0 8px 25px var(--red-glow);
+        }
+
+        /* --- الهيرو --- */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            position: relative;
+        }
+
+        .hero-text { width: 45%; z-index: 2; }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-visual {
+            width: 50%; height: 550px;
+            position: relative;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .character-placeholder {
+            width: 380px; height: 380px;
+            background: rgba(255,255,255,0.5);
+            border: 2px dashed var(--primary-text);
+            border-radius: 50% 50% 20% 20%;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--secondary); font-weight: bold;
+            animation: float 6s ease-in-out infinite;
+            position: relative; z-index: 2;
+        }
+
+        .circle-decor {
+            position: absolute;
+            border: 1px solid var(--primary-red);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        .c1 { width: 450px; height: 450px; animation: spin 30s linear infinite; border-style: dashed; }
+        .c2 { width: 600px; height: 600px; animation: spin 45s linear infinite reverse; }
+
+        /* --- الشريط المتحرك --- */
+        .marquee-container {
+            width: 100%;
+            background: var(--primary-text);
+            color: #fff;
+            padding: 20px 0;
+            overflow: hidden;
+            transform: rotate(-1.5deg) scale(1.02);
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .marquee-content {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            animation: scrollText 50s linear infinite;
+        }
+
+        .marquee-text { font-size: 1.3rem; font-weight: 700; }
+
+        .pulsing-dot { 
+            width: 10px; height: 10px; 
+            background: var(--primary-red); 
+            border-radius: 50%; 
+            margin-left: 50px; margin-right: 50px;
+            box-shadow: 0 0 15px var(--red-glow);
+            animation: pulse 1.5s infinite;
+            flex-shrink: 0;
+        }
+
+        /* --- قسم الصوتيات --- */
+        .portfolio-section { padding: 4rem 8%; }
+
+        .section-header { margin-bottom: 3rem; text-align: center; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 800; }
+        .section-header span { color: var(--primary-red); }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 20px;
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border-color: var(--primary-red);
+        }
+
+        .play-row { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
+
+        .play-btn-wrap {
+            width: 60px; height: 60px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            transition: 0.3s; flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* أيقونة المثلث وتصحيح المنتصف */
+        .play-icon-svg {
+            width: 18px; height: 18px;
+            fill: var(--primary-text);
+            /* هنا السحر: إزاحة لليمين 4 بكسل لتصحيح الخداع البصري */
+            margin-left: 4px; 
+            transition: 0.3s;
+        }
+
+        .glass-card:hover .play-btn-wrap { background: var(--primary-red); }
+        .glass-card:hover .play-icon-svg { fill: #fff; }
+
+        .glass-card.playing .play-btn-wrap { background: var(--primary-red); }
+        /* عند التشغيل (أيقونة التوقف) نلغي الإزاحة لأن المربع متماثل */
+        .glass-card.playing .play-icon-svg { fill: #fff; margin-left: 0; d: path("M6 19h4V5H6v14zm8-14v14h4V5h-4z"); }
+
+        .track-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+        .track-info p { font-size: 0.9rem; color: var(--secondary); }
+
+        .wave-visual { display: flex; gap: 4px; align-items: center; height: 35px; opacity: 0.5; }
+        .bar { width: 4px; background: var(--primary-red); border-radius: 5px; height: 15%; }
+        .glass-card.playing .bar { animation: soundWave 1s infinite ease-in-out alternate; }
+
+        /* --- قسم الفيديو --- */
+        .video-card {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16/9;
+            background: #e0e0e0;
+            display: flex; justify-content: center; align-items: center;
+        }
+        
+        .video-placeholder-icon {
+            width: 80px; height: 80px;
+            background: rgba(0,0,0,0.1); 
+            border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center;
+            color: #fff;
+            transition: 0.3s;
+        }
+        
+        /* تطبيق نفس تصحيح المثلث على الفيديو */
+        .video-placeholder-icon .play-icon-svg {
+            width: 30px; height: 30px;
+            fill: #fff;
+            margin-left: 5px; /* إزاحة أكبر قليلاً لأن الأيقونة أكبر */
+        }
+
+        .video-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white; transform: translateY(100%); transition: 0.3s;
+        }
+        .video-card:hover .video-overlay { transform: translateY(0); }
+        .video-card:hover .video-placeholder-icon { background: var(--primary-red); transform: scale(1.1); }
+
+        footer {
+            text-align: center; padding: 4rem; margin-top: 5rem;
+            border-top: 1px solid rgba(0,0,0,0.05); color: var(--secondary);
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes scrollText { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
+        @keyframes soundWave { 0% { height: 20%; } 100% { height: 100%; } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(217, 4, 41, 0.7); } 100% { box-shadow: 0 0 0 10px rgba(217, 4, 41, 0); } }
+
+        .bar:nth-child(odd) { animation-delay: 0.2s; }
+        .bar:nth-child(even) { animation-delay: 0.4s; }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 2rem; }
+            .hero-text { width: 100%; margin-top: 2rem; }
+            .hero-visual { width: 100%; height: 350px; }
+            .character-placeholder { width: 280px; height: 280px; }
+            .c1, .c2 { width: 320px; height: 320px; }
+            .cursor { display: none; } * { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blob"></div>
+    <div class="cursor"></div>
+
+    <nav>
+        <div class="logo hover-target">
+            عائشة <div class="logo-dot"></div>
+        </div>
+        <a href="#contact" class="cta-btn-professional hover-target">تـواصـل مـعـي</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>صوتٌ سعودي أصيل، يمنح الكلمات <span style="color:var(--primary-red);">روحاً</span> وحياة.</h1>
+            <p>أحول النصوص الجامدة إلى رسائل شعورية تصل لقلب المستمع مباشرة. متخصصة في الإعلانات، الوثائقيات، والرد الآلي بنكهة محلية.</p>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="c1 circle-decor"></div>
+            <div class="c2 circle-decor"></div>
+            <div class="character-placeholder hover-target">
+                ضعي صورتك هنا
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="marquee-text">تسجيل إعلاني</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">وثائقيات</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">رد آلي IVR</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">كتب صوتية</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">دوبلاج</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">لهجة بيضاء</span> <div class="pulsing-dot"></div>
+            
+            <span class="marquee-text">تسجيل إعلاني</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">وثائقيات</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">رد آلي IVR</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">كتب صوتية</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">دوبلاج</span> <div class="pulsing-dot"></div>
+            <span class="marquee-text">لهجة بيضاء</span> <div class="pulsing-dot"></div>
+        </div>
+    </div>
+
+    <section class="portfolio-section">
+        <div class="section-header">
+            <h2>مختارات <span>صوتية</span></h2>
+        </div>
+
+        <div class="grid-layout">
+            <div class="glass-card hover-target" onclick="togglePlay(this)">
+                <div class="play-row">
+                    <div class="play-btn-wrap">
+                        <svg class="play-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="track-info">
+                        <h3>إعلان تجاري - براند عبايات</h3>
+                        <p>نبرة سعودية فخمة وهادئة</p>
+                    </div>
+                </div>
+                <div class="wave-visual">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+            <div class="glass-card hover-target" onclick="togglePlay(this)">
+                <div class="play-row">
+                    <div class="play-btn-wrap">
+                        <svg class="play-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="track-info">
+                        <h3>وثائقي - يوم التأسيس</h3>
+                        <p>لغة فصحى قوية وملحمية</p>
+                    </div>
+                </div>
+                <div class="wave-visual">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+            <div class="glass-card hover-target" onclick="togglePlay(this)">
+                <div class="play-row">
+                    <div class="play-btn-wrap">
+                        <svg class="play-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="track-info">
+                        <h3>رد آلي - وزارة الصحة</h3>
+                        <p>رسمي، واضح، وبشوش</p>
+                    </div>
+                </div>
+                <div class="wave-visual">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+            <div class="glass-card hover-target" onclick="togglePlay(this)">
+                <div class="play-row">
+                    <div class="play-btn-wrap">
+                        <svg class="play-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="track-info">
+                        <h3>تطبيق جوال - واجهة المستخدم</h3>
+                        <p>سريع، عفوي، لهجة جدّاوية</p>
+                    </div>
+                </div>
+                <div class="wave-visual">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+            <div class="glass-card hover-target" onclick="togglePlay(this)">
+                <div class="play-row">
+                    <div class="play-btn-wrap">
+                        <svg class="play-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="track-info">
+                        <h3>قصة للأطفال - دوبلاج</h3>
+                        <p>صوت كرتوني مرح</p>
+                    </div>
+                </div>
+                <div class="wave-visual">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+            <div class="glass-card hover-target" onclick="togglePlay(this)">
+                <div class="play-row">
+                    <div class="play-btn-wrap">
+                        <svg class="play-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="track-info">
+                        <h3>خواطر شعرية</h3>
+                        <p>أداء عاطفي هادئ</p>
+                    </div>
+                </div>
+                <div class="wave-visual">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio-section" style="padding-top: 0;">
+        <div class="section-header">
+            <h2>أعمال <span>الفيديو</span></h2>
+        </div>
+        <div class="grid-layout">
+            <div class="video-card hover-target">
+                <div class="video-placeholder-icon">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <div class="video-overlay">
+                    <h3>إعلان سياحي - العلا</h3>
+                </div>
+            </div>
+            <div class="video-card hover-target">
+                <div class="video-placeholder-icon">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <div class="video-overlay">
+                    <h3>موشن جرافيك - تطبيق توصيل</h3>
+                </div>
+            </div>
+            <div class="video-card hover-target">
+                <div class="video-placeholder-icon">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <div class="video-overlay">
+                    <h3>تغطية موسم الرياض</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © عائشة 2024</p>
+    </footer>
+
+    <script>
+        const cursor = document.querySelector('.cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('.hover-target').forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+            item.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+        });
+
+        function togglePlay(card) {
+            const icon = card.querySelector('.play-icon-svg');
+            
+            document.querySelectorAll('.glass-card').forEach(c => {
+                if(c !== card) {
+                    c.classList.remove('playing');
+                    c.querySelector('.play-icon-svg').setAttribute('d', 'M8 5v14l11-7z');
+                    // إعادة الإزاحة عند العودة لوضع المثلث
+                    c.querySelector('.play-icon-svg').style.marginLeft = '4px';
+                }
+            });
+
+            card.classList.toggle('playing');
+            if(card.classList.contains('playing')) {
+                icon.setAttribute('d', 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+                // إلغاء الإزاحة عند وضع الإيقاف (لأنه متماثل)
+                icon.style.marginLeft = '0';
+            } else {
+                icon.setAttribute('d', 'M8 5v14l11-7z');
+                icon.style.marginLeft = '4px';
+            }
+        }
+    </script>
+</body>
+</html>
